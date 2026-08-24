@@ -7,7 +7,8 @@
 anota2seqRun(Anota2seqDataSet, contrasts = NULL, performQC = TRUE,
   onlyGroup = FALSE, performROT = TRUE, generateSingleGenePlots = FALSE,
   analyzeBuffering = TRUE, analyzemRNA = TRUE, thresholds = NULL,
-  useRVM = TRUE, correctionMethod = "BH", useProgBar = TRUE)
+  useRVM = TRUE, correctionMethod = "BH", useProgBar = TRUE,
+  fileStem = "ANOTA2SEQ")
 }
 \arguments{
 \item{Anota2seqDataSet}{Object of class Anota2seqDataSet}
@@ -111,6 +112,9 @@ package or "qvalue" as implemented in the qvalue package. Default is
 
 \item{useProgBar}{Should the progress bar be shown. Default is TRUE, show
 progress bar.}
+
+\item{fileStem}{This stem will be added in front of each output filename. 
+Default is "ANOTA2SEQ".}
 }
 \value{
 An Anota2seqDataSet containing normalized data, model covariates 

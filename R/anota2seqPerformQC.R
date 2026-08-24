@@ -1,5 +1,5 @@
 anota2seqPerformQC <- function(Anota2seqDataSet, 
-                               generateSingleGenePlots=FALSE, fileName="ANOTA2SEQ_translation_vs_mRNA_individual_regressions.pdf",
+                               generateSingleGenePlots=FALSE, fileName=paste(fileStem, "_translation_vs_mRNA_individual_regressions.pdf", sep=""),
                                nReg=200, correctionMethod="BH", useDfb=TRUE, useDfbSim=TRUE, nDfbSimData=2000, 
                                useRVM=TRUE, onlyGroup=FALSE, useProgBar=TRUE, fileStem="ANOTA2SEQ"){
     

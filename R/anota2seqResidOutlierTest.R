@@ -1,6 +1,7 @@
 anota2seqResidOutlierTest <- function(Anota2seqDataSet, confInt=0.01, iter=5, 
                                       generateSingleGenePlots=FALSE, nGraphs=200, 
-                                      generateSummaryPlot=TRUE, residFitPlot=TRUE, useProgBar=TRUE){
+                                      generateSummaryPlot=TRUE, residFitPlot=TRUE, useProgBar=TRUE,
+                                      fileStem="ANOTA2SEQ"){
     ##########################
     #########Input param checks
     if(is.null(Anota2seqDataSet)){
@@ -69,7 +70,7 @@ anota2seqResidOutlierTest <- function(Anota2seqDataSet, confInt=0.01, iter=5,
     ######################################################
     ##Single gene plotting
     if(generateSingleGenePlots==TRUE){
-        pdf("ANOTA2SEQ_residual_distributions_single.pdf", width=9, height=12)
+        pdf(paste(fileStem, "_residual_distributions_single.pdf", sep=""), width=9, height=12)
         par(mfrow=c(4,3))
     }
     ######################################################
@@ -144,13 +145,13 @@ anota2seqResidOutlierTest <- function(Anota2seqDataSet, confInt=0.01, iter=5,
     #################################################
     ##Plotting summary
     if(generateSummaryPlot==TRUE){
-        jpeg("ANOTA2SEQ_residual_distribution_summary.jpeg", width=800, height=800, quality=100)
+        jpeg(paste(fileStem, "_residual_distribution_summary.jpeg", sep=""), width=800, height=800, quality=100)
         anota2seqResidOutlierPlotAll(all=allSortScaleTrue, xsAll=allXs, env=env, obtained=obtained, expected=expected, obtRelExpected=obtVsExpected, confInt=confInt)
         dev.off()
     }
     ##plot fitted vs residuals
     if(residFitPlot==TRUE){
-        jpeg("ANOTA2SEQ_residual_vs_fitted.jpeg", width=900, height=900, quality=100)
+        jpeg(paste(fileStem, "_residual_vs_fitted.jpeg", sep=""), width=900, height=900, quality=100)
         par(mfrow=c(2,1))
         plot(x=as.vector(Anota2seqDataSet@qualityControl@fittedValues), y=as.vector(Anota2seqDataSet@qualityControl@residuals), ylab="residuals", xlab="Fitted values", main="Residual vs fitted values")
         dev.off()

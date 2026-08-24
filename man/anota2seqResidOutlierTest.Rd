@@ -6,7 +6,8 @@
 \usage{
 anota2seqResidOutlierTest(Anota2seqDataSet, confInt = 0.01,
   iter = 5, generateSingleGenePlots = FALSE, nGraphs = 200,
-  generateSummaryPlot = TRUE, residFitPlot = TRUE, useProgBar = TRUE)
+  generateSummaryPlot = TRUE, residFitPlot = TRUE, useProgBar = TRUE,
+  fileStem = "ANOTA2SEQ")
 }
 \arguments{
 \item{Anota2seqDataSet}{An object of class Anota2seqDataSet that also 
@@ -42,6 +43,9 @@ residuals. Default is TRUE, generate the plot.}
 
 \item{useProgBar}{Should the progress bar be shown. Default is TRUE, show
 progress bar.}
+
+\item{fileStem}{This stem will be added in front of each output filename. 
+Default is "ANOTA2SEQ".}
 }
 \value{
 An Anota2seqDataSet. anota2seqResidOutlierTest saves its output

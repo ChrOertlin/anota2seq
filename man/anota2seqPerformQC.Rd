@@ -6,7 +6,7 @@
 for Analysis of Partial Variance (APV) within anota2seq.}
 \usage{
 anota2seqPerformQC(Anota2seqDataSet, generateSingleGenePlots = FALSE,
-  fileName = "ANOTA2SEQ_translation_vs_mRNA_individual_regressions.pdf",
+  fileName = paste(fileStem, "_translation_vs_mRNA_individual_regressions.pdf", sep = ""),
   nReg = 200, correctionMethod = "BH", useDfb = TRUE, useDfbSim = TRUE,
   nDfbSimData = 2000, useRVM = TRUE, onlyGroup = FALSE,
   useProgBar = TRUE, fileStem = "ANOTA2SEQ")
