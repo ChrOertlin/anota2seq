@@ -62,7 +62,7 @@ An Anota2seqDataSet. anota2seqResidOutlierTest saves its output
   "ANOTA2SEQ_residual_distributions_single.pdf") for n genes (set by
   nGraphs). When residFitPlot is set to TRUE an output comparing the
   fitted values to the residuals is generated (stored as
-  "ANOTA2SEQ_residuals_vs_fitted.jpeg").
+  "ANOTA2SEQ_residuals_vs_fitted.pdf").
 }
 \description{
 One assumption when performing APV is that the residuals from the 

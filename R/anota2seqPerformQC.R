@@ -193,7 +193,7 @@ anota2seqPerformQC <- function(Anota2seqDataSet,
     ##Interactions
     if(useRVM==TRUE & onlyGroup==FALSE){
         message("\tUsing RVM for omnibus interaction statistics\n")
-        jpeg(paste(fileStem, "_rvm_fit_for_interactions.jpg", sep=""), width=800, height=400, quality=100)
+        pdf(paste(fileStem, "_rvm_fit_for_interactions.pdf", sep=""), width=8, height=4)
         par(mfrow=c(1,2))
         anota2seqPlotIGFit(intResidMS, intResidDf[1], qqName="Fit for interactions")
         dev.off()
@@ -210,7 +210,7 @@ anota2seqPerformQC <- function(Anota2seqDataSet,
     ##Group effect
     if(useRVM==TRUE){
         message("\tUsing RVM for omnibus group statistics\n")
-        jpeg(paste(fileStem, "_rvm_fit_for_omnibus_group.jpg", sep=""), width=800, height=400, quality=100)
+        pdf(paste(fileStem, "_rvm_fit_for_omnibus_group.pdf", sep=""), width=8, height=4)
         par(mfrow=c(1,2))
         anota2seqPlotIGFit(groupResidMS, groupResidDf[1], qqName="Fit for omnibus group")
         dev.off()

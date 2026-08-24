@@ -145,13 +145,13 @@ anota2seqResidOutlierTest <- function(Anota2seqDataSet, confInt=0.01, iter=5,
     #################################################
     ##Plotting summary
     if(generateSummaryPlot==TRUE){
-        jpeg(paste(fileStem, "_residual_distribution_summary.jpeg", sep=""), width=800, height=800, quality=100)
+        pdf(paste(fileStem, "_residual_distribution_summary.pdf", sep=""), width=8, height=8)
         anota2seqResidOutlierPlotAll(all=allSortScaleTrue, xsAll=allXs, env=env, obtained=obtained, expected=expected, obtRelExpected=obtVsExpected, confInt=confInt)
         dev.off()
     }
     ##plot fitted vs residuals
     if(residFitPlot==TRUE){
-        jpeg(paste(fileStem, "_residual_vs_fitted.jpeg", sep=""), width=900, height=900, quality=100)
+        pdf(paste(fileStem, "_residual_vs_fitted.pdf", sep=""), width=9, height=9)
         par(mfrow=c(2,1))
         plot(x=as.vector(Anota2seqDataSet@qualityControl@fittedValues), y=as.vector(Anota2seqDataSet@qualityControl@residuals), ylab="residuals", xlab="Fitted values", main="Residual vs fitted values")
         dev.off()

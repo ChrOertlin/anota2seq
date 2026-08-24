@@ -77,7 +77,7 @@ An Anota2seqDataSet. anota2seqPerformQC saves its output data in the
   the gene by gene regressions with the sample classes indicated. In the 
   case where RVM is used, a Q-Q plot and a comparison of the CDF of the 
   variances to the theoretical CDF of the F-distribution is generated 
-  (output as "ANOTA2SEQ_rvm_fit_for_....jpg") for both the omnibus sample 
+  (output as "ANOTA2SEQ_rvm_fit_for_....pdf") for both the omnibus sample 
   class and the omnibus interaction test.
 }
 \description{

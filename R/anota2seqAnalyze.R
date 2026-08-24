@@ -303,9 +303,8 @@ anota2seqAnalyze <- function (Anota2seqDataSet, contrasts=NULL, correctionMethod
         statsListRvm <- list()
         
         message("\tCalculating RVM statistics\n")
-        jpeg(paste(fileStem, "_rvm_fit_for_all_contrasts_group.jpg",
-                   sep = ""), width = 800, height = c((nPheno - 1) *
-                                                          400), quality = 100)
+        pdf(paste(fileStem, "_rvm_fit_for_all_contrasts_group.pdf",
+                  sep = ""), width = 8, height = (nPheno - 1) * 4)
         par(mfrow = c(c(nPheno - 1), 2))
         for (j in 1:c(nPheno - 1)) {
             message("\tAssessing contrast", j, "\n")
