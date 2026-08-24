@@ -185,7 +185,7 @@ setMethod("anota2seqGetOutput","Anota2seqDataSet",
                   }
                   if(analysis == "translation"){
                       if(is.null(object@selectedTranslation) == FALSE){
-                          if(object@selectedTranslation@regModes == FALSE){
+                          if(object@regModes == FALSE){
                               stop("No anota2seqRegModes output found for translation analysis.\nPlease run the anota2seqRegModes function on the Anota2seqDataSet.\n")
                           }
                           if(getRVM != object@selectedTranslation@useRVM){
@@ -211,7 +211,7 @@ setMethod("anota2seqGetOutput","Anota2seqDataSet",
                   
                   if(analysis == "buffering"){
                       if(is.null(object@selectedBuffering) == FALSE){
-                          if(object@selectedBuffering@regModes == FALSE){
+                          if(object@regModes == FALSE){
                               stop("No anota2seqRegModes output found for buffering analysis.\nPlease run the anota2seqRegModes function on the Anota2seqDataSet.\n")
                           }
                           if(getRVM != object@selectedBuffering@useRVM){
@@ -244,7 +244,7 @@ setMethod("anota2seqGetOutput","Anota2seqDataSet",
                                          " while anota2seqSelSigGenes was run with parameter useRVM ",
                                          object@mRNAAbundance@useRVM,".\nPlease provide correct RVM parameter.\n"))
                           }
-                          if(object@mRNAAbundance@regModes == FALSE){
+                          if(object@regModes == FALSE){
                               stop("No anota2seqRegModes output found for mRNA abundance analysis.\nPlease run the anota2seqRegModes function on the Anota2seqDataSet.\n")
                           }
                           mRNASelect <- object@mRNAAbundance@mRNASelect
@@ -262,6 +262,110 @@ setMethod("anota2seqGetOutput","Anota2seqDataSet",
                       }
                   }
               }#if regModes
+              
+              
+              if(output == "singleDf"){
+                  if(object@regModes == FALSE){
+                      stop("The anota2seqRegModes function has to be run on the Anota2seqDataSet before extracting directed regulations.\n")
+                  }
+                  
+                  if(getRVM != object@selectedBuffering@useRVM | 
+                     getRVM != object@selectedTranslation@useRVM | 
+                     getRVM != object@mRNAAbundance@useRVM){
+                      stop(paste("Can only retrieve selected data with RVM status used in anota2seqSelSigGenes.\n",
+                                 "getRVM parameter is set to ",
+                                 getRVM,
+                                 " while anota2seqSelSigGenes was run with parameter useRVM ",
+                                 object@selectedBuffering@useRVM,".\nPlease provide correct RVM parameter.\n"))
+                  }
+                  getRVM <- object@selectedTranslation@useRVM
+                  
+                  if(getRVM == TRUE){
+                      directOut <- data.frame(identifier = rownames(object@dataP),
+                                              "translatedmRNA.apvEff" = object@translatedmRNA@apvStatsRvm[[selContrast]][,"apvEff"],
+                                              "translatedmRNA.apvRvmPAdj" = object@translatedmRNA@apvStatsRvm[[selContrast]][,"apvRvmPAdj"],
+                                              "totalmRNA.apvEff" = object@totalmRNA@apvStatsRvm[[selContrast]][,"apvEff"],
+                                              "totalmRNA.apvRvmPAdj" = object@totalmRNA@apvStatsRvm[[selContrast]][,"apvRvmPAdj"],
+                                              "translation.apvEff" = object@translation@apvStatsRvm[[selContrast]][,"apvEff"],
+                                              "translation.apvRvmPAdj" = object@translation@apvStatsRvm[[selContrast]][,"apvRvmPAdj"],
+                                              "buffering.apvEff" = object@buffering@apvStatsRvm[[selContrast]][,"apvEff"],
+                                              "buffering.apvRvmPAdj" = object@buffering@apvStatsRvm[[selContrast]][,"apvRvmPAdj"]
+                      )
+                  directOut$singleRegMode <- "background"
+                  
+                  directOut$singleRegMode[rownames(directOut) %in% 
+                                              rownames(object@selectedTranslation@selectedRvmData[[selContrast]])
+                                          [object@selectedTranslation@selectedRvmData[[selContrast]][,"singleRegMode"] == "translation"]] <- "translation"
+                  
+                  directOut$singleRegMode[rownames(directOut) %in% 
+                                              rownames(object@selectedBuffering@selectedRvmData[[selContrast]])[
+                                                  object@selectedBuffering@selectedRvmData[[selContrast]][
+                                                      ,"singleRegMode"] == "buffering"]] <- "buffering"
+                  
+                  if((object@mRNAAbundance@mRNASelect[1] == TRUE & object@mRNAAbundance@mRNASelect[2] == FALSE)| 
+                     (object@mRNAAbundance@mRNASelect[1] == TRUE & object@mRNAAbundance@mRNASelect[2] == TRUE)){     
+                      directOut$singleRegMode[rownames(directOut) %in% 
+                                                  rownames(object@mRNAAbundance@totalmRNA[[selContrast]])[
+                                                      object@mRNAAbundance@totalmRNA[[selContrast]][
+                                                          ,"singleRegMode"] == "abundance"]] <- "abundance"
+                      
+                  }
+                  if(object@mRNAAbundance@mRNASelect[1] == FALSE & object@mRNAAbundance@mRNASelect[2] == TRUE){
+                      directOut$singleRegMode[rownames(directOut) %in% 
+                                                  rownames(object@mRNAAbundance@translatedmRNA[[selContrast]])[
+                                                      object@mRNAAbundance@translatedmRNA[[selContrast]][
+                                                          ,"singleRegMode"] == "abundance"]] <- "abundance"
+                  }
+                  
+              }
+                  
+                  if(getRVM==FALSE){
+                      directOut <- data.frame(identifier = rownames(object@dataP),
+                                              "translatedmRNA.apvEff" = object@translatedmRNA@apvStats[[selContrast]][,"apvEff"],
+                                              "translatedmRNA.apvPAdj" = object@translatedmRNA@apvStats[[selContrast]][,"apvPAdj"],
+                                              "totalmRNA.apvEff" = object@totalmRNA@apvStats[[selContrast]][,"apvEff"],
+                                              "totalmRNA.apvPAdj" = object@totalmRNA@apvStats[[selContrast]][,"apvPAdj"],
+                                              "translation.apvEff" = object@translation@apvStats[[selContrast]][,"apvEff"],
+                                              "translation.apvPAdj" = object@translation@apvStats[[selContrast]][,"apvPAdj"],
+                                              "buffering.apvEff" = object@buffering@apvStats[[selContrast]][,"apvEff"],
+                                              "buffering.apvAdj" = object@buffering@apvStats[[selContrast]][,"apvPAdj"]
+                      )
+                      directOut$singleRegMode <- "background"
+                      
+                      directOut$singleRegMode[rownames(directOut) %in% 
+                                                  rownames(object@selectedTranslation@selectedData[[selContrast]])
+                                              [object@selectedTranslation@selectedData[[selContrast]][,"singleRegMode"] == "translation"]] <- "translation"
+                      
+                      directOut$singleRegMode[rownames(directOut) %in% 
+                                                  rownames(object@selectedBuffering@selectedData[[selContrast]])[
+                                                      object@selectedBuffering@selectedData[[selContrast]][
+                                                          ,"singleRegMode"] == "buffering"]] <- "buffering"
+                      
+                      if((object@mRNAAbundance@mRNASelect[1] == TRUE & object@mRNAAbundance@mRNASelect[2] == FALSE)| 
+                         (object@mRNAAbundance@mRNASelect[1] == TRUE & object@mRNAAbundance@mRNASelect[2] == TRUE)){     
+                          directOut$singleRegMode[rownames(directOut) %in% 
+                                                      rownames(object@mRNAAbundance@totalmRNA[[selContrast]])[
+                                                          object@mRNAAbundance@totalmRNA[[selContrast]][
+                                                              ,"singleRegMode"] == "abundance"]] <- "abundance"
+                          
+                      }
+                      if(object@mRNAAbundance@mRNASelect[1] == FALSE & object@mRNAAbundance@mRNASelect[2] == TRUE){
+                          directOut$singleRegMode[rownames(directOut) %in% 
+                                                      rownames(object@mRNAAbundance@translatedmRNA[[selContrast]])[
+                                                          object@mRNAAbundance@translatedmRNA[[selContrast]][
+                                                              ,"singleRegMode"] == "abundance"]] <- "abundance"
+                      }
+                      
+                      
+                      
+                  }
+                  return(directOut)
+                
+              }
+              
+              
+              
+              
           })
 setMethod("anota2seqGetQualityControl","Anota2seqDataSet",
           function(object){
@@ -390,7 +494,7 @@ setMethod("anota2seqPlotFC","Anota2seqDataSet",
                   }
               }
               if(visualizeRegModes == "all"){
-                  if(anota2seqGetOutputClass(object,analysis = "translation","selected")@regModes == FALSE){
+                  if(object@regModes == FALSE){
                       stop("No regModes found. Please run the anota2seqRegModes function on the object before generating fold change plots.\n")
                   }
               }
@@ -408,9 +512,13 @@ setMethod("anota2seqPlotFC","Anota2seqDataSet",
                       stop("Number of contrast names do not match the number of selected contrasts.\nPlease supply a contrast name for each selected contrast.\n")
                   }
               }
+              
               if(is.null(contrastName)){
-                  contrastName <- paste("contrast ",1:length(selContrast))
+                  for(cont in 1:length(selContrast)){
+                      contrastName[cont] <- paste("contrast ",selContrast[cont],sep="")
+                  }
               }
+              
               
               s4MethodChecks(object=object,
                              selContrast=selContrast,
@@ -438,6 +546,8 @@ setMethod("anota2seqPlotFC","Anota2seqDataSet",
               
               par(graphArgs)
               for(i in 1:length(selContrast)){
+                  
+                  
                   deltaP <- object@deltaData[[selContrast[i]]][,"deltaP"]
                   deltaT <- object@deltaData[[selContrast[i]]][,"deltaT"]
                   
@@ -636,7 +746,7 @@ setMethod("anota2seqPlotPvalues","Anota2seqDataSet",
               tmpContrasts <- object@contrasts
               # make a list of lists for all created contrasts...
               plotList <- rep(list(NULL),length(selContrast))
-              names(plotList) <- paste("contrast",1:length(selContrast),sep="")
+              names(plotList) <- paste("contrast",selContrast,sep="")
               regulations <- c("translated mRNA", "total mRNA","translation","buffering")
               nameList <- rep(list(NULL),length(selContrast))
               graphArgs <- list(...)
@@ -645,9 +755,13 @@ setMethod("anota2seqPlotPvalues","Anota2seqDataSet",
                       if(is.null(anota2seqGetOutput(object,regulations[regs],output = "full",selContrast  = selContrast[contr],getRVM = useRVM)) == FALSE){
                           plotList[[contr]][[regs]] <- anota2seqGetOutput(object,regulations[regs],output = "full",selContrast = selContrast[contr],getRVM = useRVM)
                           nameList[[contr]] <- c(nameList[[contr]],regulations[regs])
+                          
                       }
                   }
-                  names(plotList[[contr]]) <- regulations
+                  
+                  
+                  plotList[[contr]] <- plotList[[contr]][which(unlist(lapply(plotList[[contr]],is.null))==FALSE)]
+                  names(plotList[[contr]]) <- nameList[[contr]]
               }
               
               tmpColours <- c(RColorBrewer::brewer.pal(8,"Reds")[8],
@@ -669,11 +783,19 @@ setMethod("anota2seqPlotPvalues","Anota2seqDataSet",
                       stop("More contrasts selected (selContrast) than contrast names supplied (contrastName).\nPlease supply a contrast name for each selected contrast.\n")
                   }
               }
+              
               if(is.null(contrastName)){
-                  contrastName <- paste("contrast ",1:length(selContrast),sep="")
+                  for(cont in 1:length(selContrast)){
+                      contrastName[cont] <- paste("contrast ",selContrast[cont],sep="")
+                  }
               }
               
+              
               for(cont in 1:length(selContrast)){
+                  
+                  
+                  
+                  
                   for(names in 1:length(plotList[[cont]])){
                       
                       if(is.null(plotList[[cont]][[nameList[[cont]][names]]])==FALSE){
@@ -689,8 +811,9 @@ setMethod("anota2seqPlotPvalues","Anota2seqDataSet",
                                       ,tmpCols[2]]),bw=myBw)
                       }
                   }
-                  names(pvalDens[[cont]]) <- nameList[[cont]]
-                  names(fdrDens[[cont]]) <- nameList[[cont]]
+                  
+                  names(pvalDens[[cont]]) <- names(plotList[[cont]])
+                  names(fdrDens[[cont]]) <- names(plotList[[cont]])
               }
               par(graphArgs)
               for(cont in 1:length(selContrast)){
@@ -831,7 +954,7 @@ setMethod("anota2seqPlotGenes","Anota2seqDataSet",
                       text(y = lineCount, x = xPos, labels = paste("p-value:",
                                                                    round(tmpP, digits = 4)))
                       lineCount <- lineCount - deltaLine2
-                      text(y = lineCount, x = xPos, labels = paste("adjusted p-value:",
+                      text(y = lineCount, x = xPos, labels = paste("adj. p-value:",
                                                                    round(tmpPadj, digits = 3)))
                       lineCount <- lineCount - deltaLine
                       if (lineCount < 3) {
@@ -866,7 +989,7 @@ setMethod("anota2seqPlotGenes","Anota2seqDataSet",
                           text(y = lineCount, x = xPos, labels = paste("p-value:",
                                                                        round(tmpP, digits = 4)))
                           lineCount <- lineCount - deltaLine2
-                          text(y = lineCount, x = xPos, labels = paste("adjusted p-value:",
+                          text(y = lineCount, x = xPos, labels = paste("adj. p-value:",
                                                                        round(tmpPadj, digits = 3)))
                           lineCount <- lineCount - deltaLine
                           if (lineCount < 3) {
@@ -1024,7 +1147,7 @@ setMethod("anota2seqSetSelectedOutput","Anota2seqDataSet",
                   #object@selectedPolysomeassociatedmRNA@groupIntercepts[[contrast]] <-input[["groupIntercepts"]]
                   object@selectedTranslatedmRNA@deltaData[[selContrast]] <-input[["deltaData"]]
                   object@selectedTranslatedmRNA@usedThresholds[[selContrast]] <-input[["usedThresholds"]]
-                  object@selectedTranslatedmRNA@regModes[[selContrast]] <-input[["regModes"]]
+                  #object@selectedTranslatedmRNA@regModes[[selContrast]] <-input[["regModes"]]
                   
                   
               }
@@ -1034,7 +1157,7 @@ setMethod("anota2seqSetSelectedOutput","Anota2seqDataSet",
                   #object@selectedTotalmRNA@groupIntercepts[[contrast]] <-input[["groupIntercepts"]]
                   object@selectedTotalmRNA@deltaData[[selContrast]] <-input[["deltaData"]]
                   object@selectedTotalmRNA@usedThresholds[[selContrast]] <-input[["usedThresholds"]]
-                  object@selectedTotalmRNA@regModes[[selContrast]] <-input[["regModes"]]
+                  # object@selectedTotalmRNA@regModes[[selContrast]] <-input[["regModes"]]
               }
               if(analysis == "translation"){
                   
@@ -1043,7 +1166,7 @@ setMethod("anota2seqSetSelectedOutput","Anota2seqDataSet",
                   #object@selectedTranslation@groupIntercepts[[contrast]] <-input[["groupIntercepts"]]
                   object@selectedTranslation@deltaData[[selContrast]] <-input[["deltaData"]]
                   object@selectedTranslation@usedThresholds[[selContrast]] <-input[["usedThresholds"]]
-                  object@selectedTranslation@regModes[[selContrast]] <-input[["regModes"]]
+                  # object@selectedTranslation@regModes[[selContrast]] <-input[["regModes"]]
                   
               }
               if(analysis == "buffering"){
@@ -1052,7 +1175,7 @@ setMethod("anota2seqSetSelectedOutput","Anota2seqDataSet",
                   #object@selectedBuffering@groupIntercepts[[contrast]] <-input[["groupIntercepts"]]
                   object@selectedBuffering@deltaData[[selContrast]] <-input[["deltaData"]]
                   object@selectedBuffering@usedThresholds[[selContrast]] <-input[["usedThresholds"]]
-                  object@selectedBuffering@regModes[[selContrast]] <-input[["regModes"]]
+                  # object@selectedBuffering@regModes[[selContrast]] <-input[["regModes"]]
                   
               }
               return(object)
@@ -1068,3 +1191,4 @@ setMethod("anota2seqGetAvailableAnalyzes","Anota2seqDataSet",
               return(availableAnalyzes)
               
           })
+

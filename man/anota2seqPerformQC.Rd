@@ -6,7 +6,7 @@
 for Analysis of Partial Variance (APV) within anota2seq.}
 \usage{
 anota2seqPerformQC(Anota2seqDataSet, generateSingleGenePlots = FALSE,
-  fileName = "ANOTA2SEQ_translation_vs_mRNA_individual_regressions.pdf",
+  fileName = paste(fileStem, "_translation_vs_mRNA_individual_regressions.pdf", sep = ""),
   nReg = 200, correctionMethod = "BH", useDfb = TRUE, useDfbSim = TRUE,
   nDfbSimData = 2000, useRVM = TRUE, onlyGroup = FALSE,
   useProgBar = TRUE, fileStem = "ANOTA2SEQ")
@@ -23,7 +23,7 @@ name (prints to current directory as a pdf). Default is
 "ANOTA2SEQ_translation_vs_mRNA_individual_regressions.pdf "}
 
 \item{nReg}{If generateSingleGenePlots is set to TRUE, nReg can be used to limit the 
-number of output plots. Default is 200.}
+number of output plots. Default is 200. NOTE: this parameter plots the top "n" genes in the same order as the input data.}
 
 \item{correctionMethod}{anota2seq adjusts the omnibus interaction and 
 treatment p-values for multiple testing. Correction method can be 
@@ -77,7 +77,7 @@ An Anota2seqDataSet. anota2seqPerformQC saves its output data in the
   the gene by gene regressions with the sample classes indicated. In the 
   case where RVM is used, a Q-Q plot and a comparison of the CDF of the 
   variances to the theoretical CDF of the F-distribution is generated 
-  (output as "ANOTA2SEQ_rvm_fit_for_....jpg") for both the omnibus sample 
+  (output as "ANOTA2SEQ_rvm_fit_for_....pdf") for both the omnibus sample 
   class and the omnibus interaction test.
 }
 \description{

@@ -1,3 +1,21 @@
+CHANGES IN VERSION 1.9.1
+--------------------------
+
+    o Fixed coding that would results in errors in R version 4.0 related to used of class(...) == "x".
+
+CHANGES IN VERSION 1.5.0
+--------------------------
+    
+    o We added a new option to the output parameter of the anota2seqGetOutput function, more details can be found in the function help.
+    o The quality control section of the vignette has been expanded with more details, furthermore we added an example of quality control of poorly normalized data as reference.
+    o We removed the apvSlope and apvSlopeP columns from the output of analysis for total mRNA and translated mRNA as these values are not generated for RNA source differential expression analysis. 
+
+CHANGES IN VERSION 1.3.1
+--------------------------
+    o fixed a bug where in anota2seqPlotPvalues and anota2seqPlotFC the contrast names were not displayed correctly when selecting only 1 contrast in case there were multiple
+    o Using the anota2seqRun function with custom filtering parameters for maxP was still based on a maxPAdj of 0.15. This has been fixed, i.e. when maxP filtering is applied no maxPAdj filter will be used.
+
+
 CHANGES IN VERSION 1.0.1
 --------------------------
 

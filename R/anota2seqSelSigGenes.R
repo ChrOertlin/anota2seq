@@ -9,11 +9,16 @@ anota2seqSelSigGenes <- function (Anota2seqDataSet, useRVM = TRUE,
                                   maxPAdj = NULL, selDeltaPT = NULL, selDeltaTP = NULL,
                                   selDeltaP = NULL, selDeltaT = NULL, sortBy = c("rvmP", "none", "Eff", "p"))
 {
+    ## to do 
+    ## make a regmodes check when this function is run
+    ## delete previosuly set regmodes
+    
+    ## remove selIds parameter
     
     if(is.null(Anota2seqDataSet)){
         stop("Please provide an Anota2seqDataSet.\n")
     }
-    if(class(Anota2seqDataSet)!= "Anota2seqDataSet"){
+    if(!is(Anota2seqDataSet, "Anota2seqDataSet")){
         stop("Please provide an Anota2seqDataSet.\n")
     }
     
@@ -144,7 +149,7 @@ anota2seqSelSigGenes <- function (Anota2seqDataSet, useRVM = TRUE,
                    slopeP,minEff,maxP,maxPAdj,selDeltaPT,
                    selDeltaTP,selDeltaP,selDeltaT)
     for(cutOff in 1:length(cutOffVec)){
-        if(class(cutOffVec[cutOff])%in%c("NULL","numeric") == FALSE){
+        if(!is.null(cutOffVec[cutOff])& !is.numeric(cutOffVec[cutOff])){
             stop("Supplied filter parameters must be numeric.\n")
         }
     }
@@ -226,8 +231,7 @@ anota2seqSelSigGenes <- function (Anota2seqDataSet, useRVM = TRUE,
                                                    selectedRvmData = rep(list(NULL),dim(anota2seqSigObj@usedContrasts)[2]),
                                                    useRVM = useRVM,
                                                    deltaData = rep(list(NULL),dim(anota2seqSigObj@usedContrasts)[2]),
-                                                   usedThresholds = rep(list(NULL),dim(anota2seqSigObj@usedContrasts)[2]),
-                                                   regModes = FALSE
+                                                   usedThresholds = rep(list(NULL),dim(anota2seqSigObj@usedContrasts)[2])
                                                )
                 )
             }
@@ -443,8 +447,7 @@ anota2seqSelSigGenes <- function (Anota2seqDataSet, useRVM = TRUE,
                                                                                maxSlope = maxSlope, slopeP = slopeP, minEff = minEff,
                                                                                maxP = maxP, maxPAdj = maxPAdj, maxRvmP = maxRvmP,
                                                                                maxRvmPAdj = maxRvmPAdj, selDeltaPT = selDeltaPT,selDeltaTP = selDeltaTP,
-                                                                               selDeltaP = selDeltaP, selDeltaT = selDeltaT),
-                                                         regModes = FALSE))
+                                                                               selDeltaP = selDeltaP, selDeltaT = selDeltaT)))
             message(paste("\tContrast ",selContrast[contr]," done.\n",sep=""))
         }
         message("Filtering for analysis ",analysis[reg]," done.\n")

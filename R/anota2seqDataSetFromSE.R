@@ -14,7 +14,7 @@ anota2seqDataSetFromSE<- function(
     anota2seqCheckParameter(normalize,dataType,transformation,filterZeroGenes,varCutOff,inFunc="dataset")
     #if summarizedExperiment is supplied dataP,dataT must be NULL ...
     if(is.null(se) == FALSE){
-        if(class(se) != "SummarizedExperiment"){
+        if(!is(se, "SummarizedExperiment")){
             stop("Parameter se must be an object of class SummerizedExperiment.")
         }
     }
@@ -135,7 +135,8 @@ anota2seqDataSetFromSE<- function(
                           selectedTranslation = NULL,
                           selectedBuffering = NULL,
                           mRNAAbundance = NULL,
-                          deltaData = NULL)
+                          deltaData = NULL,
+                          regModes = FALSE)
     message("All input checkpoints passed.\n")
     return(anota2seqClass)
     

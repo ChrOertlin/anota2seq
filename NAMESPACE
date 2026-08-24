@@ -18,6 +18,7 @@ exportMethods(anota2seqGetThresholds)
 exportMethods(anota2seqPlotFC)
 exportMethods(anota2seqPlotPvalues)
 exportMethods(anota2seqPlotGenes)
+
 import(DESeq2)
 import(multtest)
 import(qvalue)

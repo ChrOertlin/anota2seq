@@ -1,12 +1,13 @@
 anota2seqResidOutlierTest <- function(Anota2seqDataSet, confInt=0.01, iter=5, 
                                       generateSingleGenePlots=FALSE, nGraphs=200, 
-                                      generateSummaryPlot=TRUE, residFitPlot=TRUE, useProgBar=TRUE){
+                                      generateSummaryPlot=TRUE, residFitPlot=TRUE, useProgBar=TRUE,
+                                      fileStem="ANOTA2SEQ"){
     ##########################
     #########Input param checks
     if(is.null(Anota2seqDataSet)){
         stop("Please provide an Anota2seqDataSet.\n")
     }
-    if(class(Anota2seqDataSet)!= "Anota2seqDataSet"){
+    if(!is(Anota2seqDataSet,"Anota2seqDataSet")){
         stop("Please provide an Anota2seqDataSet.\n")
     }
     if(is.null(Anota2seqDataSet@qualityControl)){
@@ -15,13 +16,13 @@ anota2seqResidOutlierTest <- function(Anota2seqDataSet, confInt=0.01, iter=5,
     if(is.null(confInt)){
         stop("Please provide confInt parameter. Must a numeric value between 0 and 1.\n")
     }
-    if(!class(confInt)%in%c("numeric")){
+    if(!is.numeric(confInt)){
         stop("confInt parameter must be a numeric value between 0 and 1.\n")
     }
     if(is.null(iter)){
         stop("Please provide iter parameter. Must a numeric value of 1 and greater.\n")
     }
-    if(!class(iter)%in%c("numeric")){
+    if(!is.numeric(iter)){
         stop("iter parameter must be a numeric value of 1 and greater.\n")
     }
     if(is.null(generateSingleGenePlots)){
@@ -33,7 +34,7 @@ anota2seqResidOutlierTest <- function(Anota2seqDataSet, confInt=0.01, iter=5,
     if(is.null(nGraphs)){
         stop("Please provide nGraphs parameter. Must a numeric value of 1 and greater.\n")
     }
-    if(!class(nGraphs)%in%c("numeric")){
+    if(!is.numeric(nGraphs)){
         stop("nGraphs parameter must be a numeric value of 1 and greater.\n")
     }
     if(is.null(generateSummaryPlot)){
@@ -69,7 +70,7 @@ anota2seqResidOutlierTest <- function(Anota2seqDataSet, confInt=0.01, iter=5,
     ######################################################
     ##Single gene plotting
     if(generateSingleGenePlots==TRUE){
-        pdf("ANOTA2SEQ_residual_distributions_single.pdf", width=9, height=12)
+        pdf(paste(fileStem, "_residual_distributions_single.pdf", sep=""), width=9, height=12)
         par(mfrow=c(4,3))
     }
     ######################################################
@@ -144,13 +145,13 @@ anota2seqResidOutlierTest <- function(Anota2seqDataSet, confInt=0.01, iter=5,
     #################################################
     ##Plotting summary
     if(generateSummaryPlot==TRUE){
-        jpeg("ANOTA2SEQ_residual_distribution_summary.jpeg", width=800, height=800, quality=100)
+        pdf(paste(fileStem, "_residual_distribution_summary.pdf", sep=""), width=8, height=8)
         anota2seqResidOutlierPlotAll(all=allSortScaleTrue, xsAll=allXs, env=env, obtained=obtained, expected=expected, obtRelExpected=obtVsExpected, confInt=confInt)
         dev.off()
     }
     ##plot fitted vs residuals
     if(residFitPlot==TRUE){
-        jpeg("ANOTA2SEQ_residual_vs_fitted.jpeg", width=900, height=900, quality=100)
+        pdf(paste(fileStem, "_residual_vs_fitted.pdf", sep=""), width=9, height=9)
         par(mfrow=c(2,1))
         plot(x=as.vector(Anota2seqDataSet@qualityControl@fittedValues), y=as.vector(Anota2seqDataSet@qualityControl@residuals), ylab="residuals", xlab="Fitted values", main="Residual vs fitted values")
         dev.off()

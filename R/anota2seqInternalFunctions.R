@@ -84,7 +84,7 @@ showRegModeOutput <- function(Anota2seqDataSet,regMode,analysis){
         cat("No regulatory modes specified.\n")
     }
     # Display regModes gene number for transation, buffering and mRNA abundance for each contrast...
-    if(Anota2seqDataSet@selectedTranslation@regModes == TRUE){
+    if(Anota2seqDataSet@regModes == TRUE){
         # get the selectedOutput class ...
         if(is.null(anota2seqGetOutputClass(Anota2seqDataSet,analysis,"selected")) == FALSE){
             outSelClass <- anota2seqGetOutputClass(Anota2seqDataSet,analysis,"selected")
@@ -167,7 +167,7 @@ s4MethodChecks <- function(object,selContrast,output,analysis,useRVM,getRVM,visu
         if(max(selContrast) > dim(object@contrasts)[2]){
             stop("The selected contrasts does not exist. selContrast must be a numeric vector with 1 or more contrasts.\n The values cannot be higher than the number of columns in the contrast matrix.")
         }
-        if(selContrast%in%c(TRUE,FALSE) & class(selContrast) == "logical"){
+        if(selContrast%in%c(TRUE,FALSE) & is.logical(selContrast)){
             stop("The selected contrasts does not exist. selContrast must be a numeric vector with 1 or more contrasts.\n The values cannot be higher than the number of columns in the contrast matrix.")
         }
     }
@@ -228,10 +228,13 @@ s4MethodChecks <- function(object,selContrast,output,analysis,useRVM,getRVM,visu
             stop("Please provide the output parameter.\n Must be one of the following: full, selected or regModes.\n")
         }
         if(length(output) > 1){
-            stop("output parameter must be set to either full, selected or regModes.\n")
+            stop("output parameter must be set to either full, selected, regModes or singleDf\n")
         }
-        if(!output %in% c("full","selected","regModes")){
-            stop("output parameter wrong ... must be either full or selected.\n")
+        if(!output %in% c("full","selected","regModes","singleDf")){
+            stop("output parameter wrong ... must be either full, selected, regModes or singleDf\n")
+        }
+        if(output == "singleDf"){
+            analysis <- "translation"
         }
         if(is.null(analysis) == TRUE){
             stop("Please provide the analysis parameter.\nMust be one of the following: translated mRNA, total mRNA, translation, buffering or mRNA abundance.")
@@ -313,7 +316,7 @@ anota2seqCheckParameter <- function(normalize,dataType,transformation,filterZero
             }
         }
         if(is.null(varCutOff) == FALSE){
-            if(class(varCutOff)!= "numeric"){
+            if(!is.numeric(varCutOff)){
                 stop("Please provde a numeric varCutOff parameter.\n")
             }
         }
@@ -427,7 +430,7 @@ anota2seqCheckInput <- function(dataP=NULL,dataT=NULL,phenoVec=NULL,batchVec=NUL
         stop("Rownames of dataP and dataT do not follow the same order.\n")
     }
     if (is.null(contrasts) == FALSE) {
-        if(!class(contrasts) == "matrix"){
+        if(!is.matrix(contrasts)){
             stop("custom contrasts need to be provided as a matrix.\nPlease check your contrast matrix.\n")
         }
         if (dim(contrasts)[2] != (nPheno - 1)) {

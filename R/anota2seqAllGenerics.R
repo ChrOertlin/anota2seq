@@ -20,6 +20,7 @@ setGeneric("anota2seqGetThresholds",
 setGeneric("anota2seqGetAvailableAnalyzes",
            function(object) standardGeneric("anota2seqGetAvailableAnalyzes"))
 
+
 setGeneric("anota2seqPlotFC",
            function(object,visualizeRegModes="all",selContrast,contrastName=NULL,fileStem = "ANOTA2SEQ_FoldchangePlot",plotToFile = TRUE, myYlim = NULL, myXlim = NULL, ...) standardGeneric("anota2seqPlotFC"))
 setGeneric("anota2seqPlotPvalues",

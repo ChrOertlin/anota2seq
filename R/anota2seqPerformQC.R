@@ -1,12 +1,12 @@
 anota2seqPerformQC <- function(Anota2seqDataSet, 
-                               generateSingleGenePlots=FALSE, fileName="ANOTA2SEQ_translation_vs_mRNA_individual_regressions.pdf",
+                               generateSingleGenePlots=FALSE, fileName=paste(fileStem, "_translation_vs_mRNA_individual_regressions.pdf", sep=""),
                                nReg=200, correctionMethod="BH", useDfb=TRUE, useDfbSim=TRUE, nDfbSimData=2000, 
                                useRVM=TRUE, onlyGroup=FALSE, useProgBar=TRUE, fileStem="ANOTA2SEQ"){
     
     if(is.null(Anota2seqDataSet)){
         stop("Please provide an Anota2seqDataSet.\n")
     }
-    if(class(Anota2seqDataSet)!= "Anota2seqDataSet"){
+    if(!is(Anota2seqDataSet, "Anota2seqDataSet")){
         stop("Please provide an Anota2seqDataSet.\n")
     }
     if(is.null(generateSingleGenePlots)){
@@ -48,13 +48,13 @@ anota2seqPerformQC <- function(Anota2seqDataSet,
     if(is.null(nReg)){
         stop("Please provide nReg parameter. Must be a numeric value.\n")
     }
-    if(!class(nReg)%in%c("numeric")){
+    if(!is.numeric(nReg)){
         stop("nReg parameter must be a numeric value.\n")
     }
     if(is.null(nDfbSimData)){
         stop("Please provide nDfbSimData parameter. Must be a numeric value of 0 or greater.\n")
     }
-    if(!class(nDfbSimData)%in%c("numeric")){
+    if(!is.numeric(nDfbSimData)){
         stop("nDfbSimData parameter must be a numeric value of 0 or greater.\n")
     }
     if(is.null(useRVM) | !useRVM%in%c(TRUE,FALSE)){
@@ -193,7 +193,7 @@ anota2seqPerformQC <- function(Anota2seqDataSet,
     ##Interactions
     if(useRVM==TRUE & onlyGroup==FALSE){
         message("\tUsing RVM for omnibus interaction statistics\n")
-        jpeg(paste(fileStem, "_rvm_fit_for_interactions.jpg", sep=""), width=800, height=400, quality=100)
+        pdf(paste(fileStem, "_rvm_fit_for_interactions.pdf", sep=""), width=8, height=4)
         par(mfrow=c(1,2))
         anota2seqPlotIGFit(intResidMS, intResidDf[1], qqName="Fit for interactions")
         dev.off()
@@ -210,7 +210,7 @@ anota2seqPerformQC <- function(Anota2seqDataSet,
     ##Group effect
     if(useRVM==TRUE){
         message("\tUsing RVM for omnibus group statistics\n")
-        jpeg(paste(fileStem, "_rvm_fit_for_omnibus_group.jpg", sep=""), width=800, height=400, quality=100)
+        pdf(paste(fileStem, "_rvm_fit_for_omnibus_group.pdf", sep=""), width=8, height=4)
         par(mfrow=c(1,2))
         anota2seqPlotIGFit(groupResidMS, groupResidDf[1], qqName="Fit for omnibus group")
         dev.off()

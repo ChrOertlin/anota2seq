@@ -1,7 +1,8 @@
 anota2seqRun <- function(Anota2seqDataSet,contrasts = NULL, 
                          performQC = TRUE, onlyGroup = FALSE, performROT = TRUE, 
                          generateSingleGenePlots = FALSE, analyzeBuffering =TRUE, 
-                         analyzemRNA = TRUE, thresholds = NULL, useRVM = TRUE, correctionMethod ="BH", useProgBar = TRUE){
+                         analyzemRNA = TRUE, thresholds = NULL, useRVM = TRUE, correctionMethod ="BH", useProgBar = TRUE,
+                         fileStem = "ANOTA2SEQ"){
     
     if(is.null(Anota2seqDataSet)){
         stop("Please provide an Anota2seqDataSet.")
@@ -68,6 +69,21 @@ anota2seqRun <- function(Anota2seqDataSet,contrasts = NULL,
     
     ## If parameters are specified check them
     if(!is.null(thresholds)){
+        
+        ## reset parameter list
+        parameters <- list(minSlopeTranslation = NULL,
+                           maxSlopeTranslation = NULL,
+                           minSlopeBuffering = NULL,
+                           maxSlopeBuffering = NULL,
+                           maxPAdj = NULL,
+                           maxP = NULL,
+                           minEff = NULL,
+                           deltaPT = NULL,
+                           deltaTP = NULL,
+                           deltaP = NULL,
+                           deltaT = NULL)
+        
+        
         for(paramNames in 1:length(thresholds)){
             if(names(thresholds)[paramNames]%in%names(parameters) == FALSE){
                 message(paste("ERROR:" ,
@@ -76,6 +92,7 @@ anota2seqRun <- function(Anota2seqDataSet,contrasts = NULL,
                               ,sep=""))
                 stop()
             }
+            ## Fill parameter list with user defined parameters
             if(names(thresholds)[paramNames]%in%names(parameters) == TRUE){
                 tmpName<- names(thresholds)[paramNames]
                 parameters[tmpName] <- thresholds[tmpName]
@@ -94,13 +111,17 @@ anota2seqRun <- function(Anota2seqDataSet,contrasts = NULL,
         Anota2seqDataSet <- anota2seqPerformQC(Anota2seqDataSet,
                                                useProgBar=useProgBar,
                                                generateSingleGenePlots = generateSingleGenePlots,
-                                               onlyGroup = onlyGroup)
+                                               onlyGroup = onlyGroup,
+                                               fileStem = fileStem)
     }
     if(performROT == TRUE){
         if(is.null(Anota2seqDataSet@qualityControl)){
             warning("The residual outlier test could not be performed because it requires anota2seqPerformQC to have successfully been run on the Anota2seqDataSet object.\n")
         } else {
-            Anota2seqDataSet <- anota2seqResidOutlierTest(Anota2seqDataSet,useProgBar=useProgBar,generateSingleGenePlots = generateSingleGenePlots)
+            Anota2seqDataSet <- anota2seqResidOutlierTest(Anota2seqDataSet,
+                                                          useProgBar=useProgBar,
+                                                          generateSingleGenePlots = generateSingleGenePlots,
+                                                          fileStem = fileStem)
         }
     }
     
@@ -122,7 +143,8 @@ anota2seqRun <- function(Anota2seqDataSet,contrasts = NULL,
                                          contrasts= contrasts,
                                          correctionMethod = correctionMethod,
                                          useProgBar=useProgBar,
-                                         analysis = analyzeVec)
+                                         analysis = analyzeVec,
+                                         fileStem = fileStem)
     
     
     #extract the usedContrast from the translation object should be there...

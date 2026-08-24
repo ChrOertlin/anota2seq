@@ -5,7 +5,7 @@ anota2seqAnalyze <- function (Anota2seqDataSet, contrasts=NULL, correctionMethod
     if(is.null(Anota2seqDataSet)){
         stop("Please provide an Anota2seqDataSet.\n")
     }
-    if(class(Anota2seqDataSet)!= "Anota2seqDataSet"){
+    if(!is(Anota2seqDataSet,"Anota2seqDataSet")){
         stop("Please provide an Anota2seqDataSet.\n")
     }
     anota2seqCheckInput(dataP = Anota2seqDataSet@dataP,
@@ -32,21 +32,50 @@ anota2seqAnalyze <- function (Anota2seqDataSet, contrasts=NULL, correctionMethod
             message("Starting analysis of translated mRNA (RPFs). \n")
             dataP <- Anota2seqDataSet@dataP
             dataT <- NULL
+            
+            outCols <- c("unadjustedResidError",
+                         "apvEff", "apvMSerror", "apvF", "residDf", "apvP",
+                         "apvPAdj")
+            
+            outColsRvm <- c("apvEff",
+                            "apvRvmMSerror", "apvRvmF", "residRvmDf", "apvRvmP",
+                            "apvRvmPAdj")
         }
         if(analysis[reg]=="total mRNA"){
             message("Starting analysis of total mRNA. \n")
             dataP <- Anota2seqDataSet@dataT
             dataT <- NULL
+            outCols <- c("unadjustedResidError",
+                         "apvEff", "apvMSerror", "apvF", "residDf", "apvP",
+                         "apvPAdj")
+            
+            outColsRvm <- c("apvEff",
+                            "apvRvmMSerror", "apvRvmF", "residRvmDf", "apvRvmP",
+                            "apvRvmPAdj")
         }
         if(analysis[reg] =="translation"){
             dataP <- Anota2seqDataSet@dataP
             dataT <- Anota2seqDataSet@dataT
             message("Starting analysis of translation.\n")
+            outCols <- c("apvSlope", "apvSlopeP", "unadjustedResidError",
+                         "apvEff", "apvMSerror", "apvF", "residDf", "apvP",
+                         "apvPAdj")
+            
+            outColsRvm <- c("apvSlope", "apvSlopeP", "apvEff",
+                            "apvRvmMSerror", "apvRvmF", "residRvmDf", "apvRvmP",
+                            "apvRvmPAdj")
         }
         if(analysis[reg] == "buffering"){
             dataP <- Anota2seqDataSet@dataT
             dataT <- Anota2seqDataSet@dataP
             message("Starting analysis of translational buffering.\n")
+            outCols <- c("apvSlope", "apvSlopeP", "unadjustedResidError",
+                         "apvEff", "apvMSerror", "apvF", "residDf", "apvP",
+                         "apvPAdj")
+            
+            outColsRvm <- c("apvSlope", "apvSlopeP", "apvEff",
+                            "apvRvmMSerror", "apvRvmF", "residRvmDf", "apvRvmP",
+                            "apvRvmPAdj")
         }
         
         phenoVecOrg <- phenoVec
@@ -265,7 +294,8 @@ anota2seqAnalyze <- function (Anota2seqDataSet, contrasts=NULL, correctionMethod
             colnames(tmpMat) <- c("apvSlope", "apvSlopeP", "unadjustedResidError",
                                   "apvEff", "apvMSerror", "apvF", "residDf", "apvP",
                                   "apvPAdj")
-            statsList[[j]] <- tmpMat
+            
+            statsList[[j]] <- tmpMat[,outCols]
         }
         contrastMat <- contrasts(tmpList$phenoType)
         contrastNames <- colnames(contMat)
@@ -273,9 +303,8 @@ anota2seqAnalyze <- function (Anota2seqDataSet, contrasts=NULL, correctionMethod
         statsListRvm <- list()
         
         message("\tCalculating RVM statistics\n")
-        jpeg(paste(fileStem, "_rvm_fit_for_all_contrasts_group.jpg",
-                   sep = ""), width = 800, height = c((nPheno - 1) *
-                                                          400), quality = 100)
+        pdf(paste(fileStem, "_rvm_fit_for_all_contrasts_group.pdf",
+                  sep = ""), width = 8, height = (nPheno - 1) * 4)
         par(mfrow = c(c(nPheno - 1), 2))
         for (j in 1:c(nPheno - 1)) {
             message("\tAssessing contrast", j, "\n")
@@ -311,7 +340,7 @@ anota2seqAnalyze <- function (Anota2seqDataSet, contrasts=NULL, correctionMethod
                              "apvRvmMSerror", "apvRvmF", "residRvmDf", "apvRvmP",
                              "apvRvmPAdj")
             colnames(tmpMat) <- tmpColnames
-            statsListRvm[[j]] <- tmpMat
+            statsListRvm[[j]] <- tmpMat[,outColsRvm]
         }
         
         if(analysis[reg]=="total mRNA"){
